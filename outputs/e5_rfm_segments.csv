@@ -1,0 +1,7 @@
+segment,customers,pct_customers,avg_recency_days,avg_orders,avg_spend,pct_of_spend
+1. Active repeat buyers,1234,1.3,138,2.16,321.77,2.5
+2. Lapsed repeat buyers,1654,1.7,371,2.08,298.35,3.1
+3. New high spenders,14606,15.4,141,1.00,303.17,28.1
+4. New low/mid spenders,22155,23.3,140,1.00,73.08,10.3
+5. Lapsed high spenders,21093,22.2,386,1.00,299.47,40.1
+6. Lapsed low/mid spenders,34247,36.1,388,1.00,72.55,15.8

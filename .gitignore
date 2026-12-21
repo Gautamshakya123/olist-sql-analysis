@@ -1,0 +1,2 @@
+# Source CSVs are 126 MB; download them as described in README.md
+data/raw/*.csv
