@@ -59,7 +59,7 @@ Options: `-Port 5433`, `-User myuser`, `-PgBin "C:\Program Files\PostgreSQL\17\b
 **Option B: pgAdmin.**
 1. Create the database `olist_analysis` and open the Query Tool on it.
 2. Run `01_create_schema.sql`.
-3. Load each CSV: right-click the table under `raw` → **Import/Export Data** → Import, Format `csv`, Header **on**. Lines starting with `\copy` in `02_load_data.sql` only work in psql.
+3. Load each CSV: right-click the table under `raw` → **Import/Export Data** → Import, Format `csv`, Header **on**, Encoding `UTF8`. Lines starting with `\copy` in `02_load_data.sql` only work in psql.
 4. Run `03`, `04` and `06` as they are. In `05`, select one query at a time and run it; the `\pset` and `\o` lines are psql-only.
 
 The full build takes about 1 minute on a laptop.
