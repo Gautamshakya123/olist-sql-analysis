@@ -17,6 +17,45 @@ End-to-end SQL analysis of about 100k marketplace orders in **PostgreSQL**: sche
 
 Full write-up with evidence and caveats: **[docs/findings.md](docs/findings.md)**
 
+## Screenshots
+
+Each image shows the real SQL from `sql/` next to its real output, from a full run on PostgreSQL 18. All 10 are in [`screenshots/`](screenshots/).
+
+**Late delivery and review scores** (query D2)
+![Late delivery vs review score](screenshots/06_late_delivery_vs_reviews.png)
+
+**Monthly revenue with `LAG`, rolling 3-month average and running total** (query A)
+![Monthly trend with window functions](screenshots/04_monthly_trend_window_functions.png)
+
+**Validation: all 12 checks pass, and a naive join would overstate payments by 26.9%**
+![Validation results](screenshots/10_validation_all_pass.png)
+
+<details>
+<summary>More screenshots: load, data quality, views, ranking, LAG/LEAD, RFM, query plan</summary>
+
+**Loading the 9 CSVs**
+![Load data](screenshots/01_load_data.png)
+
+**Data-quality checks**
+![Data-quality checks](screenshots/02_data_quality_checks.png)
+
+**Order-grain views that prevent double counting**
+![Order-grain views](screenshots/03_order_grain_views.png)
+
+**Category ranking with `DENSE_RANK` and cumulative share**
+![Category ranking](screenshots/05_category_ranking_pareto.png)
+
+**Customer purchase sequence with `ROW_NUMBER`, `LAG` and `LEAD`**
+![Purchase sequence](screenshots/07_purchase_sequence_lag_lead.png)
+
+**RFM segmentation with `NTILE`**
+![RFM segments](screenshots/08_rfm_segments_ntile.png)
+
+**`EXPLAIN ANALYZE` with and without an index**
+![Query plan](screenshots/09_query_plan_index.png)
+
+</details>
+
 ## Project structure
 
 ```text
@@ -30,6 +69,7 @@ olist-sql-analysis/
 │   ├── 05_analysis_queries.sql 21 business queries, each saved to outputs/*.csv
 │   └── 06_validation.sql       12 reconciliation checks (fails loudly)
 ├── outputs/                    query results as CSV
+├── screenshots/                SQL code next to its real results (10 PNGs)
 ├── docs/
 │   ├── findings.md             8 findings and recommendations
 │   ├── data_dictionary.md      tables, grains, KPI definitions, data-quality treatment

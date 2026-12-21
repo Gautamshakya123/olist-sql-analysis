@@ -1,5 +1,6 @@
 -- 02_load_data.sql
 -- Loads the 9 untouched CSVs from data/raw into the raw tables.
+-- Run it right after 01_create_schema.sql: once 03 adds foreign keys, reloading alone fails.
 -- Uses psql's \copy (reads the file on YOUR machine, not the server), so run it with psql
 -- from the project root folder (run_all.ps1 does this). In pgAdmin, use Import/Export
 -- on each table instead (Format: csv, Header: on, Encoding: UTF8).
